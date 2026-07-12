@@ -1,0 +1,152 @@
+[
+  {
+    "timestamp": "2026-07-12T09:02:11+05:30",
+    "host": "MCF-WIN-044",
+    "user": "finance.user",
+    "event": "Phishing email opened",
+    "severity": "Medium",
+    "phase": "Initial Access",
+    "mitre": "T1566.001",
+    "details": "User opened invoice-themed email with suspicious attachment name Invoice_July_2026.xlsm."
+  },
+  {
+    "timestamp": "2026-07-12T09:05:42+05:30",
+    "host": "MCF-WIN-044",
+    "user": "finance.user",
+    "event": "Office macro spawned PowerShell",
+    "severity": "High",
+    "phase": "Execution",
+    "mitre": "T1059.001",
+    "details": "Excel process launched powershell.exe with encoded command pattern."
+  },
+  {
+    "timestamp": "2026-07-12T09:07:10+05:30",
+    "host": "MCF-WIN-044",
+    "user": "finance.user",
+    "event": "Suspicious outbound connection",
+    "severity": "High",
+    "phase": "Command and Control",
+    "mitre": "T1071.001",
+    "details": "PowerShell initiated HTTPS connection to rare domain update-check.example."
+  },
+  {
+    "timestamp": "2026-07-12T09:11:25+05:30",
+    "host": "MCF-WIN-044",
+    "user": "finance.user",
+    "event": "Persistence registry key created",
+    "severity": "High",
+    "phase": "Persistence",
+    "mitre": "T1547.001",
+    "details": "Run key created for user profile pointing to updater.ps1."
+  },
+  {
+    "timestamp": "2026-07-12T09:16:09+05:30",
+    "host": "MCF-WIN-044",
+    "user": "finance.user",
+    "event": "Credential discovery command",
+    "severity": "Medium",
+    "phase": "Credential Access",
+    "mitre": "T1552",
+    "details": "Command history shows search for passwords in user profile documents."
+  },
+  {
+    "timestamp": "2026-07-12T09:24:37+05:30",
+    "host": "MCF-WIN-044",
+    "user": "finance.user",
+    "event": "Local admin group queried",
+    "severity": "Medium",
+    "phase": "Discovery",
+    "mitre": "T1069.001",
+    "details": "net localgroup administrators command executed."
+  },
+  {
+    "timestamp": "2026-07-12T09:31:55+05:30",
+    "host": "MCF-WIN-044",
+    "user": "finance.user",
+    "event": "Archive created in temp directory",
+    "severity": "High",
+    "phase": "Collection",
+    "mitre": "T1560.001",
+    "details": "Sensitive-looking finance documents staged into finance_docs.zip."
+  },
+  {
+    "timestamp": "2026-07-12T09:36:18+05:30",
+    "host": "MCF-WIN-044",
+    "user": "finance.user",
+    "event": "Large outbound transfer attempt",
+    "severity": "High",
+    "phase": "Exfiltration",
+    "mitre": "T1041",
+    "details": "Proxy log shows blocked upload attempt to suspicious file-sharing endpoint."
+  },
+  {
+    "timestamp": "2026-07-12T09:40:03+05:30",
+    "host": "MCF-WIN-044",
+    "user": "soc.analyst",
+    "event": "Endpoint isolated",
+    "severity": "Info",
+    "phase": "Containment",
+    "mitre": "IR-CONTAIN",
+    "details": "SOC isolated endpoint from network after correlation of high severity events."
+  },
+  {
+    "timestamp": "2026-07-12T09:49:22+05:30",
+    "host": "MCF-WIN-044",
+    "user": "soc.analyst",
+    "event": "Persistence removed",
+    "severity": "Info",
+    "phase": "Eradication",
+    "mitre": "IR-ERADICATE",
+    "details": "Malicious Run key removed and script path quarantined."
+  },
+  {
+    "timestamp": "2026-07-12T10:12:14+05:30",
+    "host": "MCF-WIN-044",
+    "user": "soc.analyst",
+    "event": "Password reset completed",
+    "severity": "Info",
+    "phase": "Recovery",
+    "mitre": "IR-RECOVER",
+    "details": "Impacted user password reset and active sessions revoked."
+  },
+  {
+    "timestamp": "2026-07-12T10:28:41+05:30",
+    "host": "MCF-WIN-044",
+    "user": "soc.analyst",
+    "event": "Host rejoined monitoring",
+    "severity": "Info",
+    "phase": "Recovery",
+    "mitre": "IR-RECOVER",
+    "details": "Endpoint monitoring confirmed healthy after cleanup actions."
+  },
+  {
+    "timestamp": "2026-07-12T10:44:05+05:30",
+    "host": "MCF-PROXY-01",
+    "user": "soc.analyst",
+    "event": "Domain block added",
+    "severity": "Info",
+    "phase": "Containment",
+    "mitre": "IR-CONTAIN",
+    "details": "Suspicious C2 and file-sharing domains blocked at proxy layer."
+  },
+  {
+    "timestamp": "2026-07-12T11:05:33+05:30",
+    "host": "MCF-SIEM-01",
+    "user": "soc.analyst",
+    "event": "Detection rule created",
+    "severity": "Info",
+    "phase": "Lessons Learned",
+    "mitre": "IR-IMPROVE",
+    "details": "Rule added for Office spawning encoded PowerShell command patterns."
+  },
+  {
+    "timestamp": "2026-07-12T11:22:18+05:30",
+    "host": "MCF-SIEM-01",
+    "user": "soc.lead",
+    "event": "Incident closed",
+    "severity": "Info",
+    "phase": "Closure",
+    "mitre": "IR-CLOSE",
+    "details": "Incident closed after containment, eradication, recovery, and reporting."
+  }
+]
